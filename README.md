@@ -2,108 +2,78 @@
 
 <h1 align="center">S4NA Code</h1>
 
-<p align="center">Un éditeur Windows pour le développement web et FiveM, avec aperçu 3D de GTA V et sessions collaboratives.<br>Claude Code, Codex et Antigravity intégrés.</p>
+<p align="center">Un éditeur Windows natif, écrit en Rust, pour le développement web et FiveM.<br>Claude Code, Codex et Antigravity intégrés.</p>
 
-<p align="center"><strong><a href="https://github.com/s4nare/s4na-code-releases/releases/latest">Télécharger pour Windows</a></strong> · <a href="#installation">Installation</a> · <a href="https://github.com/s4nare/s4na-code-releases/releases">Toutes les versions</a></p>
+<p align="center"><strong><a href="https://github.com/s4nare/s4na-code-releases/releases/latest">Télécharger pour Windows</a></strong> · <a href="#installation">Installation</a> · <a href="#ce-qui-change-depuis-la-02">Ce qui change</a> · <a href="https://github.com/s4nare/s4na-code-releases/releases">Toutes les versions</a></p>
 
-![S4NA Code en thème Mica sur un fond d’écran Windows](docs/images/mica.png)
+![Explorateur, éditeur, terminal et assistant](docs/images/accueil.png)
 
-<p align="center"><sub>Thème Mica · Flou du bureau simulé · Réglable dans Paramètres → Apparence → Assombrissement Mica</sub></p>
+## Version 0.3 : entièrement réécrite
 
-<details>
-<summary>Voir aussi le thème sombre</summary>
+S4NA Code n’est plus une page web dans une fenêtre : l’interface est native (GPUI), sans WebView2. Au repos, elle prend environ 100 Mo de mémoire et moins de 1 % d’un cœur.
 
-![Éditeur, terminal et assistant sur le projet Atlas](docs/images/editeur.png)
+## IA
 
-</details>
+- **Claude Code** : réponses en direct, outils regroupés, autorisations, questions, interfaces de plugins, sous-agents avec avatar, tes skills et serveurs MCP.
+- **Plusieurs conversations en parallèle**, avec la liste de celles qui tournent sur le PC.
+- **Messages en attente** modifiables et réordonnables, envoyés à la fin de la tâche.
+- **Pièces jointes** : images, vidéos, PDF et fichiers.
+- **Usage** : limites 5 h et 7 jours, contexte utilisé, sans consommer de tokens.
+- **Codex** et **Antigravity** dans le même panneau.
+- **Dictée locale** en direct : le son reste sur le PC.
 
-## Travailler avec l’IA
+## Éditeur
 
-<table>
-<tr><td width="46%"><img src="docs/images/contexte.png" alt="Recherche de fichiers avec @weather"></td><td><strong>Choisissez le contexte</strong><br><br>Tapez <code>@</code> pour chercher un fichier ou glissez un dossier dans le chat. Utilisez <code>/</code> pour trouver une commande et régler le modèle ou l’effort de réflexion.</td></tr>
-</table>
+![Fichier Lua avec auteur de la ligne et diagnostics](docs/images/editeur.png)
 
-**Revoyez les changements dans l’éditeur.** Cliquez sur **Revoir** puis gardez ou annulez les modifications par bloc, par fichier ou pour toute la conversation.
-
-<p align="center"><img src="docs/images/review-preview.png" width="740" alt="Revue des ajouts et suppressions dans Monaco"></p>
-
-> Les assistants écrivent directement sur disque. Les points de restauration durent le temps de la session et peuvent inclure vos éditions simultanées. Vérifiez le diff avant d’annuler.
-
-## Fonctionnalités
-
-| Outil | Fonctions principales |
-| --- | --- |
-| Éditeur Monaco | Écran partagé, recherche globale, formatage et suggestions de renommage |
-| Espace de travail | Projets multi-dossiers, profils, raccourcis VS Code, restauration des onglets et des fichiers non enregistrés |
-| Personnalisation | Thèmes, Mica, icônes, extensions et statut Discord Rich Presence |
-| Git | Indexation, historique, comparaison et synchronisation des branches |
-| Développement | Terminaux multiples, débogueur Node.js, aperçu web et gestion des ports |
-| GTA V · 3D | Visualisez les modèles `.ydr`, `.ydd`, `.yft`, les collisions `.ybn` et les animations `.ycd`. Remplacez les textures `.ytd` ou exportez-les en PNG. |
-| FiveM · Lua | Recherchez les natives et consultez les exemples **ESX, QBCore, Qbox et Overextended**. Lancez FXServer et redémarrez vos ressources depuis l’éditeur. |
-| Sessions en direct | Partagez un projet ou rejoignez une session par code d’invitation pour travailler à plusieurs. |
-| SFTP intégré | Parcourez le serveur, modifiez les fichiers à distance et transférez-les par glisser-déposer. |
-| MySQL et MariaDB | Explorez les tables, modifiez les données, importez et exportez du SQL. Importez aussi vos connexions HeidiSQL. |
+Multi-curseur, en-tête collant, minimap, erreurs dans la ligne, deux volets, espaces de travail à plusieurs dossiers, reprise des onglets et historique local. Serveurs de langage installables en un clic, dont **CfxLua** pour FiveM.
 
 <table>
-<tr><td width="37%" valign="middle"><img src="docs/images/git.png" alt="Modifications et graphe Git"></td><td valign="middle"><img src="docs/images/parametres.png" alt="Réglages de l’éditeur"></td></tr>
+<tr><td width="50%"><img src="docs/images/extensions.png" alt="Extensions et langages"></td><td width="50%"><img src="docs/images/parametres.png" alt="Paramètres"></td></tr>
 </table>
 
-**Antigravity** apparaît dans les paramètres quand l’application détecte un compte connecté. Vous pouvez masquer son logo et choisir entre une nouvelle conversation et la reprise de la dernière session.
+## Git
 
-<sub>Projet Atlas · Captures de démonstration avec comptes, conversations, consommation et historique Git simulés.</sub>
+![Diff côte à côte, modifications et graphe](docs/images/git.png)
 
-<details>
-<summary>Autres outils de développement</summary>
+Diff côte à côte avec annuler, indexer ou désindexer un seul bloc, graphe avec auteurs et co-auteurs, plusieurs dépôts, branches, remises, clonage et publication sur GitHub.
 
-- **Code** — Multi-curseurs, snippets, Emmet, IntelliSense, Error Lens, Prettier et StyLua.
-- **Navigation** — Palette de commandes, symboles, fil d’Ariane, plan du fichier et recherche par expression régulière.
-- **Git** — Branches, graphe des commits, historique, auteur de chaque ligne, intégration GitHub, génération de messages de commit et revue des changements avec Claude.
-- **Affichage** — Mode Zen, aperçu Markdown, visionneuse d’images et réouverture des onglets fermés.
-- **Ressources GTA V** — Inspection des fichiers `.ymap`, `.ytyp`, `.gfx` et `.ymt`, avec export XML.
-- **Exécution** — PowerShell, CMD, Git Bash, tâches npm, TypeScript et CMake, console de débogage et gestion des processus.
-- **Web et FiveM** — Aperçu web, outils de développement, console FXServer, RCON et redémarrage des ressources à l’enregistrement.
-- **Assistants** — Dictée, historique par projet, file de messages, plugins Claude, réglage de l’effort, autorisations et suivi des quotas selon le CLI.
-- **Maintenance** — Vérification des mises à jour, suivi de la mémoire, contrôle des manifestes FiveM et désobfuscation JavaScript avec WebCrack.
+## Bases de données
 
-</details>
+![Grille d’une table SQLite et journal SQL](docs/images/base.png)
 
-<details>
-<summary>Les 59 réglages de l’éditeur par catégorie</summary>
+MySQL, MariaDB, PostgreSQL et SQLite : grille éditable, structure, index, clés étrangères, export, recherche sur le serveur, tunnel SSH et SSL.
 
-Certains réglages dépendent du thème ou des assistants connectés.
+## FiveM
 
-| Catégorie | Réglages |
-| --- | --- |
-| Apparence | Thème de couleurs · Assombrissement Mica · Taille de l'interface · Police du code · Taille du texte dans l'éditeur · Icônes des fichiers · Ligatures |
-| Éditeur | Taille des indentations · Numéros de ligne · Minimap · Retour automatique à la ligne · Couleurs des parenthèses · Guides d'indentation · Afficher les espaces · Fermeture automatique · Révéler le fichier actif dans l'Explorateur · Onglets d'aperçu · Statut Discord (Rich Presence) · ID d'application Discord · Dossiers compacts · Regroupement de fichiers · Erreurs dans la ligne (Error Lens) · Défilement collant (sticky scroll) · Suggestions pendant la frappe |
-| Fichiers | Sauvegarde automatique · Délai de sauvegarde automatique · Formater à l'enregistrement · Supprimer les espaces en fin de ligne · Ligne vide à la fin du fichier |
-| Terminal | Terminal par défaut · Taille du texte dans les terminaux |
-| Git | Auteur de la ligne (blame) |
-| SFTP | Vitesse max d'envoi · Vitesse max de téléchargement · Fichiers transférés en même temps · Flux par gros fichier · Fichiers et dossiers ignorés · Envoyer à l'enregistrement · Afficher le fichier après téléchargement · Fermer la fenêtre de transfert à la fin |
-| FiveM | Chemin de FXServer.exe · Redémarrer la ressource à l'enregistrement · Mot de passe RCON · Adresse RCON · Port RCON |
-| Performances | Fichiers JS/TS analysés en arrière-plan · Dépôt GitHub des mises à jour |
-| Web / React | Ouvrir l'aperçu automatiquement · Redémarrer le serveur de dev à l'enregistrement |
-| Assistants IA | Dictée en un clic · Panneau IA ouvert |
-| Claude | Code Mode expérimental · Suggestions IA pendant la frappe · Modèle Claude des suggestions IA · Au lancement de Claude |
-| Codex | Logo dans la barre du haut · Au lancement de Codex |
-| Antigravity | Logo dans la barre du haut · Au lancement d’Antigravity |
+![Natives GTA 5](docs/images/natives.png)
 
-</details>
+Natives GTA 5 et GTA 6, exemples ESX, QB et ox, nettoyage de Lua décompilé (LuaCrack) et désobfuscation JavaScript (WebCrack).
+
+## Et aussi
+
+Terminaux divisés (PowerShell, CMD, Git Bash), SFTP, partage de projet en direct sur le réseau local, statut Discord, mise à jour intégrée.
+
+## Ce qui change depuis la 0.2
+
+Au premier lancement, les réglages, projets récents, connexions et mots de passe de la 0.2 sont repris.
+
+Pas encore repris dans la 0.3 : visionneuse 3D GTA V, débogueur Node.js, aperçu web et ports, console FXServer et RCON, thèmes et extensions VS Code, Emmet et Prettier, revue des changements de l’IA bloc par bloc, import HeidiSQL, raccourcis personnalisés. L’ancienne version reste disponible : [0.2.39](https://github.com/s4nare/s4na-code-releases/releases/tag/v0.2.39).
+
+Les sessions en direct ne sont pas compatibles entre la 0.2 et la 0.3.
 
 ## Installation
 
-Sur Windows 10 ou 11 avec WebView2, [téléchargez la dernière version](https://github.com/s4nare/s4na-code-releases/releases/latest). Choisissez **Setup** pour installer S4NA Code ou **Portable** pour le lancer directement. Pour le chat, installez le CLI de votre choix et connectez-vous à votre compte.
+Windows 10 ou 11, 64 bits. **Setup** installe S4NA Code, **Portable** le lance directement. L’exécutable n’est pas signé : SmartScreen peut demander une confirmation.
 
-<details>
-<summary>Raccourcis et limites des points de restauration</summary>
+- Chat : installe le CLI de ton choix et connecte-toi à ton compte.
+- Dictée : processeur AVX2 et un téléchargement unique d’environ 560 Mo.
 
 | Action | Raccourci |
 | --- | --- |
 | Palette de commandes | `Ctrl+Shift+P` |
 | Aller au fichier | `Ctrl+P` |
-| Accepter le renommage suivant | `Alt+Entrée` |
-| Garder ou annuler un bloc | `Ctrl+Entrée` / `Ctrl+Shift+Entrée` |
+| Ajouter l’occurrence suivante | `Ctrl+D` |
+| Raccourcis clavier | `Ctrl+K Ctrl+S` |
 
-Les points de restauration couvrent les fichiers texte UTF-8 jusqu’à 512 Kio par fichier, pour un maximum de 32 Mio et 20 000 fichiers. Les éléments masqués, les fichiers ignorés et certains dossiers de compilation sont exclus.
-
-</details>
+<sub>Captures faites sur un projet de démonstration.</sub>
